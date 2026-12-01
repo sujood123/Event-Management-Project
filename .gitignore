@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# .NET
+bin/
+obj/
+out/
+TestResults/
+*.user
+*.suo
+*.sln.docstates
+.vs/
+appsettings.*.local.json
+
+# Node / React / Vite
+node_modules/
+frontend/event-management-ui/dist/
+frontend/event-management-ui/.env
+frontend/event-management-ui/.env.local
+*.log
+npm-debug.log*

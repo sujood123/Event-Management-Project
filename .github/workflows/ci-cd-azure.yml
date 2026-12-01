@@ -1,0 +1,125 @@
+name: CI/CD — Build, Test & Deploy to Azure
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  NODE_VERSION: '24.x'
+  BACKEND_SLN: 'backend/EventManagementSystem.sln'
+  API_PROJECT: 'backend/EventManagement.API/EventManagement.API.csproj'
+  FRONTEND_DIR: 'frontend/event-management-ui'
+
+jobs:
+  backend-ci:
+    name: Backend (.NET 10) Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore NuGet dependencies
+        run: dotnet restore "${{ env.BACKEND_SLN }}"
+
+      - name: Build solution (Release)
+        run: dotnet build "${{ env.BACKEND_SLN }}" --configuration Release --no-restore
+
+      - name: Run unit & HTTP integration tests
+        run: dotnet test "${{ env.BACKEND_SLN }}" --configuration Release --no-build --verbosity normal
+
+      - name: Publish API artifact for Azure App Service
+        run: dotnet publish "${{ env.API_PROJECT }}" --configuration Release --no-build --output ./publish/api
+
+      - name: Upload API publish artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: event-management-api
+          path: ./publish/api
+          retention-days: 7
+
+  frontend-ci:
+    name: Frontend (React + Vite) Lint & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: '${{ env.FRONTEND_DIR }}/package-lock.json'
+
+      - name: Install npm dependencies
+        working-directory: ${{ env.FRONTEND_DIR }}
+        run: npm ci
+
+      - name: Run oxlint
+        working-directory: ${{ env.FRONTEND_DIR }}
+        run: npm run lint
+
+      - name: Build production bundle
+        working-directory: ${{ env.FRONTEND_DIR }}
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || 'https://your-api-app.azurewebsites.net/api' }}
+        run: npm run build
+
+      - name: Upload frontend dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: event-management-ui
+          path: ${{ env.FRONTEND_DIR }}/dist
+          retention-days: 7
+
+  deploy-backend-azure:
+    name: Deploy API to Azure App Service
+    needs: backend-ci
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_WEBAPP_NAME != ''
+    steps:
+      - name: Download API publish artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: event-management-api
+          path: ./publish/api
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ./publish/api
+
+  deploy-frontend-azure:
+    name: Deploy UI to Azure Static Web Apps
+    needs: frontend-ci
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_AZURE_SWA_DEPLOY == 'true'
+    steps:
+      - name: Download frontend dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: event-management-ui
+          path: ./dist
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: 'upload'
+          app_location: './dist'
+          skip_app_build: true
