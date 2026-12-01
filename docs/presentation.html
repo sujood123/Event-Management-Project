@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XYZ Events — Technical Presentation</title>
+  <style>
+    :root {
+      --bg-dark: #0b1020;
+      --bg-card: #121a30;
+      --border-dark: #233052;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #060913;
+      color: var(--text-light);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .deck {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(145deg, #0f172a 0%, #0b1020 100%);
+      border: 1px solid var(--border-dark);
+      border-radius: 20px;
+      padding: 44px 52px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .slide-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .slide-num {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .grid-2-even {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      flex: 1;
+    }
+
+    ul.bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    ul.bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: #e2e8f0;
+    }
+
+    ul.bullets li::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      margin-top: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+    }
+
+    ul.bullets strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .browser-frame {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .browser-bar {
+      background: #0f172a;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #10b981; }
+    .url-pill {
+      margin-left: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #1e293b;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .browser-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 390px;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .split-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .split-shots .browser-frame img {
+      max-height: 310px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tech-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .tech-card h3 { font-size: 15px; color: #fff; }
+    .tech-card p { font-size: 13px; color: var(--text-muted); }
+
+    .diagram-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .controls {
+      height: 54px;
+      background: #0b1020;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-group { display: flex; gap: 10px; }
+
+    button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: #334155; }
+    button.primary { background: var(--accent); border-color: var(--accent); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .kpi-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    @media print {
+      body { background: #0b1020; overflow: visible; height: auto; }
+      .controls { display: none; }
+      .deck { display: block; padding: 0; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        max-width: none;
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active">
+      <div class="slide-header">
+        <span class="slide-tag">Wipro COE .NET Full-Stack Capstone</span>
+        <span class="slide-num">01 / 09</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <span style="display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(99,102,241,0.18);border:1px solid rgba(99,102,241,0.45);color:#a5b4fc;font-size:12px;font-weight:700;margin-bottom:18px;">
+            XYZ Events Pvt. Ltd.
+          </span>
+          <h1>Event Management System</h1>
+          <p class="subtitle">Architecture, Live Demo, CI/CD &amp; Azure Cloud Deployment</p>
+          <p style="margin-top:26px;font-size:14px;color:var(--text-muted);">
+            Built with .NET 10 LTS • EF Core • SQL Server • React TypeScript
+          </p>
+        </div>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="url-pill">localhost:5173</span>
+          </div>
+          <img src="screenshots/01-landing.png" alt="XYZ Events Landing Page" />
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);">Use ← / → arrow keys to navigate • Print / Save as PDF supported</div>
+    </section>
+
+    <!-- SLIDE 2: PROJECT OVERVIEW & CREATION -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="slide-tag">Project Overview &amp; Creation</span>
+        <span class="slide-num">02 / 09</span>
+      </div>
+      <h2>How the Project Was Built</h2>
+      <div class="grid-2">
+        <ul class="bullets">
+          <li><strong>Problem:</strong> Replaces manual Excel, email, and Teams event tracking</li>
+          <li><strong>Core Architecture:</strong> Modular 4-layer Clean Architecture design</li>
+          <li><strong>Workflow:</strong> 7 iterative phases with Docker SQL Server testing</li>
+          <li><strong>Version Control:</strong> Feature-branch workflow managed via Git</li>
+        </ul>
+        <div class="diagram-box">
+          <svg viewBox="0 0 540 240" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="#38bdf8" />
+              </marker>
+            </defs>
+            <rect x="15" y="75" width="110" height="80" rx="12" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+            <text x="70" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">React + TS</text>
+            <text x="70" y="130" text-anchor="middle" fill="#94a3b8" font-size="11">SPA Frontend</text>
+
+            <line x1="125" y1="115" x2="155" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="160" y="75" width="115" height="80" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="217" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">.NET 10 API</text>
+            <text x="217" y="130" text-anchor="middle" fill="#94a3b8" font-size="11">JWT &amp; RBAC</text>
+
+            <line x1="275" y1="115" x2="305" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="310" y="75" width="105" height="80" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <text x="362" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">App + Infra</text>
+            <text x="362" y="130" text-anchor="middle" fill="#94a3b8" font-size="11">EF Core &amp; Logic</text>
+
+            <line x1="415" y1="115" x2="442" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="446" y="75" width="80" height="80" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="486" y="110" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">SQL</text>
+            <text x="486" y="130" text-anchor="middle" fill="#94a3b8" font-size="11">Server</text>
+          </svg>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- SLIDE 3: TECHNOLOGY STACK -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="slide-tag">Architecture &amp; Tooling</span>
+        <span class="slide-num">03 / 09</span>
+      </div>
+      <h2>Technologies Used</h2>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;">
+        <ul class="bullets" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;">
+          <li><strong>Frontend:</strong> React 19, TypeScript, Vite, Tailwind CSS</li>
+          <li><strong>Backend:</strong> ASP.NET Core 10 LTS, EF Core, JWT</li>
+          <li><strong>Database:</strong> Microsoft SQL Server (Azure SQL Edge)</li>
+          <li><strong>Containers &amp; Tools:</strong> Docker, Git, GitHub Actions</li>
+        </ul>
+
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tech-icon" style="background:rgba(56,189,248,0.15);color:#38bdf8;">TS</div>
+            <h3>React + TypeScript</h3>
+            <p>Tailwind CSS v4 &amp; Axios</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon" style="background:rgba(99,102,241,0.2);color:#a5b4fc;">.NET</div>
+            <h3>.NET 10 LTS API</h3>
+            <p>Clean Architecture + xUnit</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon" style="background:rgba(245,158,11,0.18);color:#fbbf24;">SQL</div>
+            <h3>SQL Server</h3>
+            <p>EF Core + Identity</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon" style="background:rgba(16,185,129,0.18);color:#34d399;">AZ</div>
+            <h3>Docker &amp; Azure</h3>
+            <p>GitHub Actions CI/CD</p>
+          </div>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- SLIDE 4: LIVE SHOWCASE — CORE INTERFACE -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="slide-tag">Live Project Showcase</span>
+        <span class="slide-num">04 / 09</span>
+      </div>
+      <h2>Working Application: Dashboard &amp; UI</h2>
+      <div class="grid-2">
+        <ul class="bullets">
+          <li>Clean, responsive interface built for speed</li>
+          <li>Real-time KPIs for users, events, and bookings</li>
+          <li>Role-based views: Admin, Organiser, Participant</li>
+          <li>Live role distribution and status analytics</li>
+        </ul>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="url-pill">localhost:5173/admin/dashboard</span>
+          </div>
+          <img src="screenshots/02-admin-dashboard.png" alt="Super Admin Dashboard" />
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- SLIDE 5: LIVE SHOWCASE — KEY WORKFLOWS -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="slide-tag">Live Project Showcase</span>
+        <span class="slide-num">05 / 09</span>
+      </div>
+      <h2>Working Application: End-to-End Flow</h2>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;">
+        <ul class="bullets" style="display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;">
+          <li>Instant event search, filtering, and seat booking</li>
+          <li>Concurrency-safe capacity and duplicate prevention</li>
+          <li>Automatic FIFO waitlist promotion on cancellation</li>
+          <li>Live attendance, notifications, and CSV reports</li>
+        </ul>
+        <div class="split-shots">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="url-pill">/events</span>
+            </div>
+            <img src="screenshots/03-events.png" alt="Browse Events Screen" />
+          </div>
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="url-pill">/reports</span>
+            </div>
+            <img src="screenshots/04-reports.png" alt="Reports and Analytics Screen" />
+          </div>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- SLIDE 6: GITHUB REPOSITORY & VERSION CONTROL -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="slide-tag">Source Control</span>
+        <span class="slide-num">06 / 09</span>
+      </div>
+      <h2>GitHub Setup &amp; Code Management</h2>
+      <div class="grid-2">
+        <ul class="bullets">
+          <li><strong>Branching:</strong> Protected main branch + feature branches</li>
+          <li><strong>Code Quality:</strong> Automated PR builds and oxlint checks</li>
+          <li><strong>Security:</strong> GitHub Secrets for keys and Azure tokens</li>
+          <li><strong>Hygiene:</strong> .gitignore excludes secrets and build artifacts</li>
+        </ul>
+        <div class="diagram-box">
+          <svg viewBox="0 0 480 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="60" x2="440" y2="60" stroke="#10b981" stroke-width="4" />
+            <path d="M120,60 C150,60 150,145 185,145 L295,145 C330,145 330,60 360,60" fill="none" stroke="#38bdf8" stroke-width="3.5" />
+            <circle cx="80" cy="60" r="9" fill="#10b981"/>
+            <circle cx="120" cy="60" r="9" fill="#10b981"/>
+            <circle cx="215" cy="145" r="9" fill="#38bdf8"/>
+            <circle cx="275" cy="145" r="9" fill="#38bdf8"/>
+            <circle cx="360" cy="60" r="10" fill="#6366f1" stroke="#fff" stroke-width="2"/>
+            <text x="80" y="38" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="700">main</text>
+            <text x="245" y="178" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="700">feature/* branch</text>
+            <text x="360" y="36" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700">PR + CI Merge</text>
+          </svg>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- SLIDE 7: CI/CD PIPELINES WITH GITHUB ACTIONS -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="slide-tag">DevOps Automation</span>
+        <span class="slide-num">07 / 09</span>
+      </div>
+      <h2>Automated CI/CD Pipeline</h2>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;">
+        <ul class="bullets" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;">
+          <li><strong>Trigger:</strong> Automated run on push or PR to main</li>
+          <li><strong>Build &amp; Test:</strong> Compiles .NET 10 and runs 42 tests</li>
+          <li><strong>Frontend CI:</strong> Runs oxlint and Vite production build</li>
+          <li><strong>Zero Manual Effort:</strong> Automated artifact creation and deploy</li>
+        </ul>
+        <div class="diagram-box">
+          <svg viewBox="0 0 880 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="#38bdf8" />
+              </marker>
+            </defs>
+            <rect x="10" y="30" width="180" height="80" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="100" y="65" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">1. Push / PR</text>
+            <text x="100" y="88" text-anchor="middle" fill="#94a3b8" font-size="12">ci-cd-azure.yml</text>
+
+            <line x1="190" y1="70" x2="225" y2="70" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr2)"/>
+
+            <rect x="230" y="30" width="195" height="80" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <text x="327" y="65" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">2. Build &amp; Test</text>
+            <text x="327" y="88" text-anchor="middle" fill="#34d399" font-size="12">42/42 xUnit + Lint</text>
+
+            <line x1="425" y1="70" x2="460" y2="70" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr2)"/>
+
+            <rect x="465" y="30" width="185" height="80" rx="12" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+            <text x="557" y="65" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">3. Artifacts</text>
+            <text x="557" y="88" text-anchor="middle" fill="#94a3b8" font-size="12">API + Static dist/</text>
+
+            <line x1="650" y1="70" x2="685" y2="70" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr2)"/>
+
+            <rect x="690" y="30" width="180" height="80" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="780" y="65" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">4. Azure Deploy</text>
+            <text x="780" y="88" text-anchor="middle" fill="#fbbf24" font-size="12">App Service + SWA</text>
+          </svg>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- SLIDE 8: MICROSOFT AZURE CLOUD DEPLOYMENT -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="slide-tag">Cloud Infrastructure</span>
+        <span class="slide-num">08 / 09</span>
+      </div>
+      <h2>Azure Production Deployment</h2>
+      <div class="grid-2">
+        <ul class="bullets">
+          <li><strong>Hosting:</strong> Azure App Service (.NET 10) &amp; Static Web Apps</li>
+          <li><strong>Database:</strong> Azure SQL Database with EF Core migrations</li>
+          <li><strong>Scalability:</strong> Auto-scaling rules for CPU and HTTP load</li>
+          <li><strong>Monitoring:</strong> Live telemetry via Azure Application Insights</li>
+        </ul>
+        <div class="diagram-box">
+          <svg viewBox="0 0 460 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="130" y="15" width="200" height="52" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="230" y="45" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Azure Static Web Apps (React)</text>
+
+            <line x1="230" y1="67" x2="230" y2="95" stroke="#38bdf8" stroke-width="2"/>
+
+            <rect x="115" y="95" width="230" height="58" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+            <text x="230" y="128" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Azure App Service (.NET 10 API)</text>
+
+            <line x1="175" y1="153" x2="115" y2="185" stroke="#38bdf8" stroke-width="2"/>
+            <line x1="285" y1="153" x2="345" y2="185" stroke="#38bdf8" stroke-width="2"/>
+
+            <rect x="25" y="185" width="180" height="50" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            <text x="115" y="214" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Azure SQL Database</text>
+
+            <rect x="255" y="185" width="180" height="50" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <text x="345" y="214" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Application Insights</text>
+          </svg>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+    <!-- SLIDE 9: KEY TAKEAWAYS & FUTURE SCOPE -->
+    <section class="slide">
+      <div class="slide-header">
+        <span class="slide-tag">Conclusion</span>
+        <span class="slide-num">09 / 09</span>
+      </div>
+      <h2>Summary &amp; Next Steps</h2>
+      <div class="grid-2">
+        <ul class="bullets">
+          <li>Fully functional app with automated CI/CD delivery</li>
+          <li>Concurrency-safe bookings and FIFO waitlist promotion</li>
+          <li>Cloud-ready architecture for Microsoft Azure</li>
+          <li><strong>Future Scope:</strong> Email/SMS alerts, QR check-in, multi-region failover</li>
+        </ul>
+        <div class="card" style="display:flex;flex-direction:column;gap:18px;">
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-val">42 / 42</div>
+              <div class="kpi-lbl">Unit &amp; HTTP Tests Passed</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">3 Roles</div>
+              <div class="kpi-lbl">Admin, Organiser, Participant</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">.NET 10</div>
+              <div class="kpi-lbl">LTS Clean Architecture</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">Azure</div>
+              <div class="kpi-lbl">CI/CD Ready Pipeline</div>
+            </div>
+          </div>
+          <p style="text-align:center;font-size:15px;font-weight:700;color:#fff;">
+            Thank You — Questions &amp; Live Demo
+          </p>
+        </div>
+      </div>
+      <div></div>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <div>XYZ Events Pvt. Ltd. — Capstone Technical Deck</div>
+    <div class="btn-group">
+      <button type="button" onclick="prevSlide()">← Previous</button>
+      <button type="button" class="primary" onclick="nextSlide()">Next →</button>
+      <button type="button" onclick="window.print()">Export PDF</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+  </script>
+</body>
+</html>
