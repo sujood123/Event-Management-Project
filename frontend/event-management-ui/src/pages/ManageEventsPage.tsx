@@ -11,7 +11,7 @@ import { Pagination } from '../components/ui/Pagination';
 import { EventStatusBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { EventStatus, type EventCategory, type EventItem, type PagedResult } from '../types';
-import { formatDate } from '../utils/formatters';
+import { formatDate, formatPrice } from '../utils/formatters';
 
 export function ManageEventsPage() {
   const { hasRole } = useAuth();
@@ -209,6 +209,7 @@ export function ManageEventsPage() {
                     <tr>
                       <th className="py-3 pr-4">Title</th>
                       <th className="py-3 pr-4">Date</th>
+                      <th className="py-3 pr-4">Price</th>
                       <th className="py-3 pr-4">Status</th>
                       <th className="py-3 pr-4">Seats</th>
                       <th className="py-3 text-right">Actions</th>
@@ -224,6 +225,7 @@ export function ManageEventsPage() {
                           <p className="text-xs text-slate-500">{ev.categoryName}</p>
                         </td>
                         <td className="py-3 pr-4 text-slate-600">{formatDate(ev.eventDate)}</td>
+                        <td className="py-3 pr-4 font-semibold text-slate-700">{formatPrice(ev.price)}</td>
                         <td className="py-3 pr-4">
                           <EventStatusBadge status={ev.status} />
                         </td>

@@ -12,6 +12,7 @@ public class EventConfiguration : IEntityTypeConfiguration<Event>
         builder.ToTable("Events", t =>
         {
             t.HasCheckConstraint("CK_Events_MaxCapacity_Positive", "[MaxCapacity] > 0");
+            t.HasCheckConstraint("CK_Events_Price_NonNegative", "[Price] >= 0");
             t.HasCheckConstraint(
                 "CK_Events_RegistrationCount_Bounds",
                 "[CurrentRegistrationCount] >= 0 AND [CurrentRegistrationCount] <= [MaxCapacity]");
@@ -34,6 +35,10 @@ public class EventConfiguration : IEntityTypeConfiguration<Event>
 
         builder.Property(e => e.ImageUrl)
             .HasMaxLength(500);
+
+        builder.Property(e => e.Price)
+            .HasPrecision(10, 2)
+            .HasDefaultValue(0m);
 
         builder.Property(e => e.RowVersion)
             .IsRowVersion();

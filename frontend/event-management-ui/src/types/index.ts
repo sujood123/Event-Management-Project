@@ -73,6 +73,7 @@ export interface EventItem {
   organiserId: string;
   organiserName: string;
   maxCapacity: number;
+  price: number;
   currentRegistrationCount: number;
   availableSeats: number;
   waitlistCount: number;
@@ -94,6 +95,7 @@ export interface EventWritePayload {
   venue: string;
   imageUrl?: string;
   maxCapacity: number;
+  price: number;
   registrationDeadline: string;
   publishImmediately?: boolean;
 }
@@ -106,6 +108,7 @@ export interface BookingItem {
   startTime: string;
   endTime: string;
   venue: string;
+  eventPrice: number;
   eventStatus: EventStatus;
   userId: string;
   participantName: string;

@@ -200,6 +200,7 @@ public class EventService : IEventService
             ImageUrl = string.IsNullOrWhiteSpace(request.ImageUrl) ? null : request.ImageUrl.Trim(),
             OrganiserId = organiserId,
             MaxCapacity = request.MaxCapacity,
+            Price = request.Price,
             RegistrationDeadline = request.RegistrationDeadline,
             CurrentRegistrationCount = 0,
             Status = request.PublishImmediately ? EventStatus.Published : EventStatus.Draft
@@ -251,6 +252,7 @@ public class EventService : IEventService
         ev.Venue = request.Venue.Trim();
         ev.ImageUrl = string.IsNullOrWhiteSpace(request.ImageUrl) ? null : request.ImageUrl.Trim();
         ev.MaxCapacity = request.MaxCapacity;
+        ev.Price = request.Price;
         ev.RegistrationDeadline = request.RegistrationDeadline;
 
         await _dbContext.SaveChangesAsync(cancellationToken);
@@ -477,6 +479,7 @@ public class EventService : IEventService
             OrganiserId = e.OrganiserId,
             OrganiserName = organisers.GetValueOrDefault(e.OrganiserId, "Unknown Organiser"),
             MaxCapacity = e.MaxCapacity,
+            Price = e.Price,
             CurrentRegistrationCount = e.CurrentRegistrationCount,
             WaitlistCount = waitlistCounts.GetValueOrDefault(e.Id, 0),
             RegistrationDeadline = e.RegistrationDeadline,

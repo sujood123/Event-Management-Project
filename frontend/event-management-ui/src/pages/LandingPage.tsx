@@ -5,7 +5,7 @@ import { eventsApi } from '../api/eventsApi';
 import { PublicNavbar } from '../components/layout/PublicNavbar';
 import { EventStatusBadge } from '../components/ui/StatusBadge';
 import type { EventItem } from '../types';
-import { formatDate, formatTimeSpan } from '../utils/formatters';
+import { formatDate, formatPrice, formatTimeSpan } from '../utils/formatters';
 
 export function LandingPage() {
   const [featuredEvents, setFeaturedEvents] = useState<EventItem[]>([]);
@@ -154,6 +154,7 @@ export function LandingPage() {
                   </div>
                   <div className="flex items-center justify-between pt-1 font-medium">
                     <span className="text-slate-500">
+                      {formatPrice(ev.price)} •{' '}
                       {ev.availableSeats > 0
                         ? `${ev.availableSeats} seats left`
                         : `Waitlist open (${ev.waitlistCount})`}

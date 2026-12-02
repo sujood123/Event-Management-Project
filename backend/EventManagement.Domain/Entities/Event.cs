@@ -19,6 +19,7 @@ public class Event : BaseEntity
     public Guid OrganiserId { get; set; }
 
     public int MaxCapacity { get; set; }
+    public decimal Price { get; set; }
     public DateTime RegistrationDeadline { get; set; }
     public int CurrentRegistrationCount { get; set; }
     public EventStatus Status { get; set; } = EventStatus.Draft;

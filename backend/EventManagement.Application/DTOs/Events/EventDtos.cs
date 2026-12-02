@@ -17,6 +17,7 @@ public class EventDto
     public Guid OrganiserId { get; set; }
     public string OrganiserName { get; set; } = string.Empty;
     public int MaxCapacity { get; set; }
+    public decimal Price { get; set; }
     public int CurrentRegistrationCount { get; set; }
     public int AvailableSeats => Math.Max(0, MaxCapacity - CurrentRegistrationCount);
     public int WaitlistCount { get; set; }
@@ -40,6 +41,7 @@ public interface IEventWriteModel
     string Venue { get; }
     string? ImageUrl { get; }
     int MaxCapacity { get; }
+    decimal Price { get; }
     DateTime RegistrationDeadline { get; }
 }
 
@@ -54,6 +56,7 @@ public class CreateEventDto : IEventWriteModel
     public string Venue { get; set; } = string.Empty;
     public string? ImageUrl { get; set; }
     public int MaxCapacity { get; set; }
+    public decimal Price { get; set; }
     public DateTime RegistrationDeadline { get; set; }
     public bool PublishImmediately { get; set; }
 }
@@ -69,6 +72,7 @@ public class UpdateEventDto : IEventWriteModel
     public string Venue { get; set; } = string.Empty;
     public string? ImageUrl { get; set; }
     public int MaxCapacity { get; set; }
+    public decimal Price { get; set; }
     public DateTime RegistrationDeadline { get; set; }
 }
 

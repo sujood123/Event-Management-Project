@@ -28,6 +28,7 @@ export function EventFormPage() {
     venue: '',
     imageUrl: '',
     maxCapacity: 50,
+    price: 0,
     registrationDeadline: '',
     publishImmediately: true,
   });
@@ -50,6 +51,7 @@ export function EventFormPage() {
             venue: ev.venue,
             imageUrl: ev.imageUrl ?? '',
             maxCapacity: ev.maxCapacity,
+            price: ev.price ?? 0,
             registrationDeadline: toDateTimeLocalValue(ev.registrationDeadline),
             publishImmediately: false,
           });
@@ -84,6 +86,7 @@ export function EventFormPage() {
       venue: form.venue.trim(),
       imageUrl: form.imageUrl.trim() || undefined,
       maxCapacity: Number(form.maxCapacity),
+      price: Number(form.price),
       registrationDeadline: new Date(form.registrationDeadline).toISOString(),
       publishImmediately: !isEdit ? form.publishImmediately : undefined,
     };
@@ -184,6 +187,22 @@ export function EventFormPage() {
                   max={50000}
                   value={form.maxCapacity}
                   onChange={(e) => setForm({ ...form, maxCapacity: Number(e.target.value) })}
+                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Ticket Price (₹, 0 for Free) *
+                </label>
+                <input
+                  type="number"
+                  required
+                  min={0}
+                  max={1000000}
+                  step="0.01"
+                  value={form.price}
+                  onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>

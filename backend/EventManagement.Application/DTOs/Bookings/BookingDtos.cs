@@ -16,6 +16,7 @@ public class BookingDto
     public TimeSpan StartTime { get; set; }
     public TimeSpan EndTime { get; set; }
     public string Venue { get; set; } = string.Empty;
+    public decimal EventPrice { get; set; }
     public EventStatus EventStatus { get; set; }
 
     public Guid UserId { get; set; }

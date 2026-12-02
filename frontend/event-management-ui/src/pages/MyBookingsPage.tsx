@@ -8,7 +8,7 @@ import { AlertBanner, EmptyState, LoadingSpinner } from '../components/ui/Feedba
 import { Pagination } from '../components/ui/Pagination';
 import { BookingStatusBadge } from '../components/ui/StatusBadge';
 import { BookingStatus, EventStatus, type BookingItem, type PagedResult } from '../types';
-import { formatDate, formatTimeSpan } from '../utils/formatters';
+import { formatDate, formatPrice, formatTimeSpan } from '../utils/formatters';
 
 export function MyBookingsPage() {
   const [data, setData] = useState<PagedResult<BookingItem> | null>(null);
@@ -137,6 +137,7 @@ export function MyBookingsPage() {
                         <Link to={`/events/${b.eventId}`} className="hover:text-indigo-600">
                           {b.eventTitle}
                         </Link>
+                        <p className="text-xs text-slate-500">{formatPrice(b.eventPrice)}</p>
                       </td>
                       <td className="py-3 pr-4 font-mono text-xs text-slate-600">{b.bookingReference}</td>
                       <td className="py-3 pr-4 text-slate-600">

@@ -58,6 +58,10 @@ public class EventWriteModelValidator : AbstractValidator<IEventWriteModel>
             .GreaterThan(0).WithMessage("Maximum capacity must be greater than zero.")
             .LessThanOrEqualTo(50000).WithMessage("Maximum capacity cannot exceed 50,000.");
 
+        RuleFor(x => x.Price)
+            .GreaterThanOrEqualTo(0).WithMessage("Ticket price cannot be negative.")
+            .LessThanOrEqualTo(1000000).WithMessage("Ticket price cannot exceed 1,000,000.");
+
         RuleFor(x => x.EventDate)
             .Must(d => d.Date >= DateTime.UtcNow.Date)
             .WithMessage("Event date cannot be in the past.");

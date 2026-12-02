@@ -11,7 +11,7 @@ import { AlertBanner, LoadingSpinner } from '../components/ui/Feedback';
 import { BookingStatusBadge, EventStatusBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { BookingStatus, type BookingItem, type EventItem } from '../types';
-import { formatDate, formatDateTime, formatTimeSpan } from '../utils/formatters';
+import { formatDate, formatDateTime, formatPrice, formatTimeSpan } from '../utils/formatters';
 
 export function EventDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -206,6 +206,11 @@ export function EventDetailsPage() {
 
           {/* Registration Sidebar Card */}
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-5 h-fit">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+              <span className="text-sm font-semibold text-slate-700">Ticket Price</span>
+              <span className="text-2xl font-bold text-indigo-700">{formatPrice(event.price)}</span>
+            </div>
+
             <div className="space-y-2">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-semibold text-slate-800 flex items-center gap-1.5">

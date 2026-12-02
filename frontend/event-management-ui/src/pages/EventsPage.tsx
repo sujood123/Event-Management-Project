@@ -10,7 +10,7 @@ import { Pagination } from '../components/ui/Pagination';
 import { EventStatusBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import type { EventCategory, EventItem, PagedResult } from '../types';
-import { formatDate, formatTimeSpan } from '../utils/formatters';
+import { formatDate, formatPrice, formatTimeSpan } from '../utils/formatters';
 
 export function EventsPage() {
   const { isAuthenticated } = useAuth();
@@ -182,7 +182,12 @@ export function EventsPage() {
                     <span className="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
                       {ev.categoryName}
                     </span>
-                    <EventStatusBadge status={ev.status} />
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                        {formatPrice(ev.price)}
+                      </span>
+                      <EventStatusBadge status={ev.status} />
+                    </div>
                   </div>
                   <h2 className="text-lg font-bold text-slate-900 line-clamp-2">{ev.title}</h2>
                   <p className="text-sm text-slate-500 line-clamp-2">{ev.description}</p>

@@ -17,7 +17,7 @@ namespace EventManagement.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.11")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -115,6 +115,12 @@ namespace EventManagement.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("OrganiserId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<decimal>("Price")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)")
+                        .HasDefaultValue(0m);
+
                     b.Property<DateTime>("RegistrationDeadline")
                         .HasColumnType("datetime2");
 
@@ -154,6 +160,8 @@ namespace EventManagement.Infrastructure.Persistence.Migrations
                     b.ToTable("Events", null, t =>
                         {
                             t.HasCheckConstraint("CK_Events_MaxCapacity_Positive", "[MaxCapacity] > 0");
+
+                            t.HasCheckConstraint("CK_Events_Price_NonNegative", "[Price] >= 0");
 
                             t.HasCheckConstraint("CK_Events_RegistrationCount_Bounds", "[CurrentRegistrationCount] >= 0 AND [CurrentRegistrationCount] <= [MaxCapacity]");
 

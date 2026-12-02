@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { bookingsApi } from '../api/bookingsApi';
 import { extractApiError } from '../api/client';
@@ -107,7 +108,9 @@ export function ManageBookingsPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Booking &amp; Waitlist Management</h1>
           <p className="text-sm text-slate-500">
-            Track participant registrations, search references, and inspect event waitlists.
+            {isAdmin
+              ? 'Track participant registrations, search references, and inspect event waitlists across all events.'
+              : 'Showing participant registrations for events you organise. View seats you personally booked under My Bookings.'}
           </p>
         </div>
 
@@ -182,8 +185,22 @@ export function ManageBookingsPage() {
           <LoadingSpinner label="Loading bookings..." />
         ) : !data || data.items.length === 0 ? (
           <EmptyState
-            title="No bookings found"
-            description="Adjust the event, status, or search filter."
+            title="No bookings found for your organised events"
+            description={
+              isAdmin
+                ? 'Adjust the event, status, or search filter.'
+                : 'This page lists attendees registered for events you created. To view seats you booked as a participant, open My Bookings.'
+            }
+            action={
+              !isAdmin ? (
+                <Link
+                  to="/my-bookings"
+                  className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+                >
+                  Go to My Bookings
+                </Link>
+              ) : undefined
+            }
           />
         ) : (
           <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">

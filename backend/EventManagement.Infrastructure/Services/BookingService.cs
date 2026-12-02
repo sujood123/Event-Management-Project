@@ -489,6 +489,7 @@ public class BookingService : IBookingService
                 StartTime = b.Event?.StartTime ?? default,
                 EndTime = b.Event?.EndTime ?? default,
                 Venue = b.Event?.Venue ?? string.Empty,
+                EventPrice = b.Event?.Price ?? 0m,
                 EventStatus = b.Event?.Status ?? EventStatus.Draft,
                 UserId = b.UserId,
                 ParticipantName = user?.FullName ?? string.Empty,
