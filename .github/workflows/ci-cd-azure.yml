@@ -88,7 +88,7 @@ jobs:
     name: Deploy API to Azure App Service
     needs: backend-ci
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_WEBAPP_NAME != ''
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.AZURE_WEBAPP_NAME != ''
     steps:
       - name: Download API publish artifact
         uses: actions/download-artifact@v4
@@ -107,7 +107,7 @@ jobs:
     name: Deploy UI to Azure Static Web Apps
     needs: frontend-ci
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_AZURE_SWA_DEPLOY == 'true'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.ENABLE_AZURE_SWA_DEPLOY == 'true'
     steps:
       - name: Download frontend dist artifact
         uses: actions/download-artifact@v4
