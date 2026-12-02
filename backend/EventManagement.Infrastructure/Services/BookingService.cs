@@ -27,17 +27,8 @@ public class BookingService : IBookingService
         Guid userId,
         CancellationToken cancellationToken = default)
     {
-        for (var attempt = 1; attempt <= MaxConcurrencyRetries; attempt++)
-        {
-            IDbContextTransaction? transaction = null;
-            if (_dbContext.Database.IsRelational())
-            {
-                transaction = await _dbContext.Database.BeginTransactionAsync(
-                    IsolationLevel.Serializable,
-                    cancellationToken);
-            }
-
-            try
+        return await ExecuteSerializableWithRetryAsync(
+            async () =>
             {
                 var ev = await _dbContext.Events
                     .Include(e => e.Category)
@@ -118,51 +109,11 @@ public class BookingService : IBookingService
                 _dbContext.Bookings.Add(booking);
                 await _dbContext.SaveChangesAsync(cancellationToken);
 
-                if (transaction is not null)
-                {
-                    await transaction.CommitAsync(cancellationToken);
-                }
-
                 var mapped = await MapBookingsToDtosAsync([booking], cancellationToken);
                 return mapped[0];
-            }
-            catch (DbUpdateConcurrencyException) when (attempt < MaxConcurrencyRetries)
-            {
-                if (transaction is not null)
-                {
-                    await transaction.RollbackAsync(cancellationToken);
-                }
-
-                _dbContext.ChangeTracker.Clear();
-            }
-            catch (DbUpdateException ex) when (IsUniqueConstraintViolation(ex))
-            {
-                if (transaction is not null)
-                {
-                    await transaction.RollbackAsync(cancellationToken);
-                }
-
-                throw new ConflictException("You already have an active booking for this event.");
-            }
-            catch
-            {
-                if (transaction is not null)
-                {
-                    await transaction.RollbackAsync(cancellationToken);
-                }
-
-                throw;
-            }
-            finally
-            {
-                if (transaction is not null)
-                {
-                    await transaction.DisposeAsync();
-                }
-            }
-        }
-
-        throw new ConflictException("Unable to complete booking due to high concurrency. Please try again.");
+            },
+            "Unable to complete booking due to high concurrency. Please try again.",
+            cancellationToken);
     }
 
     public async Task<BookingDto> CancelBookingAsync(
@@ -172,17 +123,8 @@ public class BookingService : IBookingService
         bool isOrganiser,
         CancellationToken cancellationToken = default)
     {
-        for (var attempt = 1; attempt <= MaxConcurrencyRetries; attempt++)
-        {
-            IDbContextTransaction? transaction = null;
-            if (_dbContext.Database.IsRelational())
-            {
-                transaction = await _dbContext.Database.BeginTransactionAsync(
-                    IsolationLevel.Serializable,
-                    cancellationToken);
-            }
-
-            try
+        return await ExecuteSerializableWithRetryAsync(
+            async () =>
             {
                 var booking = await _dbContext.Bookings
                     .Include(b => b.Event)
@@ -270,42 +212,79 @@ public class BookingService : IBookingService
 
                 await _dbContext.SaveChangesAsync(cancellationToken);
 
-                if (transaction is not null)
-                {
-                    await transaction.CommitAsync(cancellationToken);
-                }
-
                 var mapped = await MapBookingsToDtosAsync([booking], cancellationToken);
                 return mapped[0];
-            }
-            catch (DbUpdateConcurrencyException) when (attempt < MaxConcurrencyRetries)
+            },
+            "Unable to cancel booking due to concurrent updates. Please try again.",
+            cancellationToken);
+    }
+
+    private async Task<T> ExecuteSerializableWithRetryAsync<T>(
+        Func<Task<T>> operation,
+        string concurrencyFailureMessage,
+        CancellationToken cancellationToken)
+    {
+        var strategy = _dbContext.Database.CreateExecutionStrategy();
+
+        return await strategy.ExecuteAsync(async () =>
+        {
+            for (var attempt = 1; attempt <= MaxConcurrencyRetries; attempt++)
             {
-                if (transaction is not null)
+                IDbContextTransaction? transaction = null;
+                if (_dbContext.Database.IsRelational())
                 {
-                    await transaction.RollbackAsync(cancellationToken);
+                    transaction = await _dbContext.Database.BeginTransactionAsync(
+                        IsolationLevel.Serializable,
+                        cancellationToken);
                 }
 
-                _dbContext.ChangeTracker.Clear();
-            }
-            catch
-            {
-                if (transaction is not null)
+                try
                 {
-                    await transaction.RollbackAsync(cancellationToken);
+                    var result = await operation();
+                    if (transaction is not null)
+                    {
+                        await transaction.CommitAsync(cancellationToken);
+                    }
+                    return result;
                 }
-
-                throw;
-            }
-            finally
-            {
-                if (transaction is not null)
+                catch (DbUpdateConcurrencyException) when (attempt < MaxConcurrencyRetries)
                 {
-                    await transaction.DisposeAsync();
+                    if (transaction is not null)
+                    {
+                        await transaction.RollbackAsync(cancellationToken);
+                    }
+
+                    _dbContext.ChangeTracker.Clear();
+                }
+                catch (DbUpdateException ex) when (IsUniqueConstraintViolation(ex))
+                {
+                    if (transaction is not null)
+                    {
+                        await transaction.RollbackAsync(cancellationToken);
+                    }
+
+                    throw new ConflictException("You already have an active booking for this event.");
+                }
+                catch
+                {
+                    if (transaction is not null)
+                    {
+                        await transaction.RollbackAsync(cancellationToken);
+                    }
+
+                    throw;
+                }
+                finally
+                {
+                    if (transaction is not null)
+                    {
+                        await transaction.DisposeAsync();
+                    }
                 }
             }
-        }
 
-        throw new ConflictException("Unable to cancel booking due to concurrent updates. Please try again.");
+            throw new ConflictException(concurrencyFailureMessage);
+        });
     }
 
     public async Task<PagedResult<BookingDto>> GetMyBookingsAsync(
