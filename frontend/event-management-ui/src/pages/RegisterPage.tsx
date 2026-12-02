@@ -61,7 +61,7 @@ export function RegisterPage() {
             </div>
             <h1 className="text-2xl font-bold text-slate-900">Create Your Account</h1>
             <p className="text-sm text-slate-500">
-              Register as a participant to book seats for XYZ Events
+              Register as a participant to book seats for EMS Pvt. Ltd.
             </p>
           </div>
 
@@ -88,7 +88,7 @@ export function RegisterPage() {
                   required
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="ananya@xyzevents.com"
+                  placeholder="ananya@emspvtltd.com"
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>

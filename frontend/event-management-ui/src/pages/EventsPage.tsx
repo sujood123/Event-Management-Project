@@ -78,7 +78,7 @@ export function EventsPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Browse Events</h1>
           <p className="text-sm text-slate-500">
-            Search, filter, and register for upcoming XYZ Events programmes.
+            Search, filter, and register for upcoming EMS Pvt. Ltd. programmes.
           </p>
         </div>
       </div>

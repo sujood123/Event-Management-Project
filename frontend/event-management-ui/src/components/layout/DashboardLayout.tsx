@@ -127,7 +127,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           <div className="p-2 rounded-xl bg-teal-600 text-white shadow-sm">
             <Calendar className="w-5 h-5" />
           </div>
-          <span className="font-bold text-white tracking-tight">XYZ Events</span>
+          <span className="font-bold text-white tracking-tight">EMS Pvt. Ltd.</span>
         </Link>
         <button
           type="button"
@@ -218,7 +218,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
 
           <div className="hidden lg:flex items-center gap-2 text-xs font-medium text-slate-500">
             <ShieldCheck className="w-4 h-4 text-indigo-600" />
-            <span>XYZ Events Pvt. Ltd. — Event Management Portal</span>
+            <span>EMS Pvt. Ltd. — Event Management Portal</span>
           </div>
 
           <div className="flex items-center gap-3 ml-auto">

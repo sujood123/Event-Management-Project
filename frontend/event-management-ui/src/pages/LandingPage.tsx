@@ -29,14 +29,14 @@ export function LandingPage() {
           <div className="space-y-6">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
-              XYZ Events Pvt. Ltd. — Official Event Portal
+              EMS Pvt. Ltd. — Official Event Portal
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
               Centralised Event &amp; Seat Management, Zero Spreadsheets.
             </h1>
             <p className="text-base sm:text-lg text-slate-200/90 max-w-xl">
               Discover technical conferences, workshops, hackathons, webinars, and cultural
-              gatherings across XYZ Events—complete with instant registration, duplicate prevention,
+              gatherings across EMS Pvt. Ltd.—complete with instant registration, duplicate prevention,
               and automatic FIFO waitlist promotion.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -169,7 +169,7 @@ export function LandingPage() {
       </section>
 
       <footer className="border-t border-slate-200 bg-white py-6 px-4 text-center text-xs text-slate-500">
-        © 2026 XYZ Events Pvt. Ltd. • Built with ASP.NET Core 8, SQL Server &amp; React TypeScript
+        © 2026 EMS Pvt. Ltd. • Built with ASP.NET Core 10, SQL Server &amp; React TypeScript
       </footer>
     </div>
   );

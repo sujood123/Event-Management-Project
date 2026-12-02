@@ -97,7 +97,7 @@ export function ParticipantDashboardPage() {
               {data.recentBookings.length === 0 ? (
                 <EmptyState
                   title="No bookings yet"
-                  description="Explore upcoming XYZ Events and reserve your seat in seconds."
+                  description="Explore upcoming EMS Pvt. Ltd. events and reserve your seat in seconds."
                   action={
                     <Link
                       to="/events"

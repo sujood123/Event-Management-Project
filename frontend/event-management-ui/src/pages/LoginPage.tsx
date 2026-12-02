@@ -46,7 +46,7 @@ export function LoginPage() {
             <div className="mx-auto w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3">
               <LogIn className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-900">Sign in to XYZ Events</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Sign in to EMS Pvt. Ltd.</h1>
             <p className="text-sm text-slate-500">Access your events, bookings, and dashboard</p>
           </div>
 
@@ -63,7 +63,7 @@ export function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@xyzevents.com"
+                placeholder="you@emspvtltd.com"
                 className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>

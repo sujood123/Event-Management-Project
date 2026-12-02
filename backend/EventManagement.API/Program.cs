@@ -72,9 +72,9 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "XYZ Events Management API",
+        Title = "EMS Pvt. Ltd. Management API",
         Version = "v1",
-        Description = "RESTful API for the XYZ Events Pvt. Ltd. Event Management System."
+        Description = "RESTful API for the EMS Pvt. Ltd. Event Management System."
     });
 
     var jwtSecurityScheme = new OpenApiSecurityScheme

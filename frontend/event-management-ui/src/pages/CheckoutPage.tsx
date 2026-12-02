@@ -254,7 +254,7 @@ export function CheckoutPage() {
 
               <div className="grid sm:grid-cols-3 gap-3">
                 {[
-                  { id: 'wallet' as const, label: 'XYZ Wallet', icon: <Wallet className="w-4 h-4" /> },
+                  { id: 'wallet' as const, label: 'EMS Wallet', icon: <Wallet className="w-4 h-4" /> },
                   { id: 'upi' as const, label: 'UPI', icon: <Smartphone className="w-4 h-4" /> },
                   { id: 'card' as const, label: 'Card', icon: <CreditCard className="w-4 h-4" /> },
                 ].map((m) => (
@@ -277,7 +277,7 @@ export function CheckoutPage() {
               {paymentMethod === 'wallet' && (
                 <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-slate-600">Current XYZ Wallet Balance</span>
+                    <span className="text-slate-600">Current EMS Wallet Balance</span>
                     <span className="font-bold text-slate-900">{formatPrice(INITIAL_WALLET_BALANCE)}</span>
                   </div>
                   <div className="flex justify-between">

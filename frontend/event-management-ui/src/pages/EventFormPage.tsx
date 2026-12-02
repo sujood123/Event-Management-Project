@@ -262,7 +262,7 @@ export function EventFormPage() {
                 maxLength={300}
                 value={form.venue}
                 onChange={(e) => setForm({ ...form, venue: e.target.value })}
-                placeholder="XYZ Auditorium / MS Teams Live Link"
+                placeholder="EMS Auditorium / MS Teams Live Link"
                 className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>

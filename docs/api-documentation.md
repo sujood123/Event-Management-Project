@@ -1,4 +1,4 @@
-# API Documentation — XYZ Events Management System
+# API Documentation — EMS Pvt. Ltd. Event Management System
 
 All protected endpoints require an `Authorization: Bearer <jwt_token>` header.
 

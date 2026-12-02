@@ -13,7 +13,7 @@ public class HealthController : ControllerBase
         return Ok(new
         {
             status = "Healthy",
-            service = "XYZ Events Pvt. Ltd. — Event Management API",
+            service = "EMS Pvt. Ltd. — Event Management API",
             timestampUtc = DateTime.UtcNow
         });
     }

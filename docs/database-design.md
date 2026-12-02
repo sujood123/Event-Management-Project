@@ -1,4 +1,4 @@
-# Database Design — XYZ Events Management System
+# Database Design — EMS Pvt. Ltd. Event Management System
 
 ## 1. Entity Relationship Diagram
 

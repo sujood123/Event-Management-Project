@@ -1,4 +1,4 @@
-# Architecture Overview — XYZ Events Management System
+# Architecture Overview — EMS Pvt. Ltd. Event Management System
 
 ## 1. Architectural Style
 The backend follows **Clean Architecture** (pragmatic 4-layer separation) paired with a **React + TypeScript (Vite)** Single Page Application (SPA) frontend communicating over RESTful JSON APIs secured with **JWT Bearer Authentication**.

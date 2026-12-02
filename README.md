@@ -1,4 +1,4 @@
-# XYZ Events Pvt. Ltd. — Full-Stack Event Management System
+# EMS Pvt. Ltd. — Full-Stack Event Management System
 
 A full-stack **Event Management System** built for the **Wipro COE .NET Full-Stack Capstone** scenario using **ASP.NET Core 8 Web API (Clean Architecture)**, **Entity Framework Core + Microsoft SQL Server**, **ASP.NET Core Identity + JWT**, and **React + TypeScript + Vite + Tailwind CSS**.
 

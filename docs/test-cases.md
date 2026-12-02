@@ -1,4 +1,4 @@
-# Test Cases & Verification Matrix — XYZ Events Management System
+# Test Cases & Verification Matrix — EMS Pvt. Ltd. Event Management System
 
 All automated tests live in `backend/EventManagement.Tests/` and run via `dotnet test EventManagementSystem.sln`.
 
