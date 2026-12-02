@@ -10,7 +10,7 @@ import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { AlertBanner, LoadingSpinner } from '../components/ui/Feedback';
 import { BookingStatusBadge, EventStatusBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
-import { BookingStatus, type BookingItem, type EventItem } from '../types';
+import type { BookingItem, EventItem } from '../types';
 import { formatDate, formatDateTime, formatPrice, formatTimeSpan } from '../utils/formatters';
 
 export function EventDetailsPage() {
@@ -50,29 +50,13 @@ export function EventDetailsPage() {
     loadData();
   }, [loadData]);
 
-  const handleBook = async () => {
+  const handleBook = () => {
     if (!id) return;
     if (!isAuthenticated) {
       navigate('/login');
       return;
     }
-    setActionLoading(true);
-    setError(null);
-    setSuccess(null);
-    try {
-      const booking = await bookingsApi.createBooking(id);
-      setMyBooking(booking);
-      setSuccess(
-        booking.status === BookingStatus.Confirmed
-          ? `Seat confirmed! Reference: ${booking.bookingReference}`
-          : `Event is full—added to waitlist at position #${booking.waitlistPosition} (Ref: ${booking.bookingReference}).`
-      );
-      await loadData();
-    } catch (err) {
-      setError(extractApiError(err, 'Booking failed.'));
-    } finally {
-      setActionLoading(false);
-    }
+    navigate(`/events/${id}/checkout`);
   };
 
   const handleCancelBooking = async () => {

@@ -28,7 +28,7 @@ export function EventFormPage() {
     venue: '',
     imageUrl: '',
     maxCapacity: 50,
-    price: 0,
+    price: 4500,
     registrationDeadline: '',
     publishImmediately: true,
   });

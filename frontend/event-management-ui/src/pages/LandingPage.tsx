@@ -24,17 +24,17 @@ export function LandingPage() {
       <PublicNavbar />
 
       {/* Hero */}
-      <section className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white py-20 px-4 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-br from-slate-950 via-teal-950 to-emerald-950 text-white py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
               XYZ Events Pvt. Ltd. — Official Event Portal
             </span>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
               Centralised Event &amp; Seat Management, Zero Spreadsheets.
             </h1>
-            <p className="text-base sm:text-lg text-indigo-100/90 max-w-xl">
+            <p className="text-base sm:text-lg text-slate-200/90 max-w-xl">
               Discover technical conferences, workshops, hackathons, webinars, and cultural
               gatherings across XYZ Events—complete with instant registration, duplicate prevention,
               and automatic FIFO waitlist promotion.
@@ -42,14 +42,14 @@ export function LandingPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/events"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-indigo-950 font-semibold text-sm hover:bg-indigo-50 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-slate-950 font-semibold text-sm hover:bg-teal-50 transition-colors"
               >
                 Explore Events
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 border border-indigo-400/40 text-white font-semibold text-sm hover:bg-indigo-500 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-600 border border-teal-400/40 text-white font-semibold text-sm hover:bg-teal-500 transition-colors"
               >
                 Create Participant Account
               </Link>

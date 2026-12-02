@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { CheckoutPage } from './pages/CheckoutPage';
 import { EventDetailsPage } from './pages/EventDetailsPage';
 import { EventFormPage } from './pages/EventFormPage';
 import { EventsPage } from './pages/EventsPage';
@@ -35,6 +36,7 @@ export function App() {
           {/* Authenticated Routes (All Roles) */}
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<ParticipantDashboardPage />} />
+            <Route path="/events/:id/checkout" element={<CheckoutPage />} />
             <Route path="/my-bookings" element={<MyBookingsPage />} />
             <Route path="/notifications" element={<NotificationsPage />} />
             <Route path="/profile" element={<ProfilePage />} />
