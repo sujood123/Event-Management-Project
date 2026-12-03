@@ -108,11 +108,11 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+}
 
-    if (builder.Configuration.GetValue<bool>("SeedDatabaseOnStartup"))
-    {
-        await DbInitializer.SeedAsync(app.Services);
-    }
+if (builder.Configuration.GetValue<bool>("SeedDatabaseOnStartup"))
+{
+    await DbInitializer.SeedAsync(app.Services);
 }
 
 app.UseHttpsRedirection();
