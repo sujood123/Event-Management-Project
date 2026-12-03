@@ -129,3 +129,4 @@ dotnet test EventManagementSystem.sln
 cd frontend/event-management-ui
 npm run build && npm run lint
 ```
+
